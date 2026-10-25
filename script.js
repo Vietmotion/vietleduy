@@ -711,10 +711,356 @@ const chapterData = {
         ],
     },
     4: {
-        title: 'MIGHTY STONE',
+        title: 'Mighty Stone',
         kicker: 'Chapter 04',
-        lead: 'Mighty Stone began as a way to turn creative instinct into a real studio with purpose.',
-        body: 'Starting Mighty Stone meant building more than a brand name. It meant creating a place where design, motion, and story could meet strategy. The studio became a home for work that was meant to help people, not just decorate their timeline.',
+        lead: 'It was a beautiful day in 2018.',
+        bodyBlocks: [
+            {
+                type: 'paragraph',
+                text: 'After spending several years working at different companies, something unexpected happened. The last company I worked for, DRAV, had stopped operating. And just like that, I found myself having to figure things out on my own.',
+            },
+            {
+                type: 'paragraph',
+                text: 'I moved into a small apartment with a friend. There was not much to begin with. Just me, my computer, a handful of connections, and a few tiny projects that somehow brought in enough money to keep things moving.',
+            },
+            {
+                type: 'image',
+                src: 'img/mightystone01.JPG',
+                alt: 'The first Mighty Stone workspace in a small apartment',
+                caption: 'The small apartment where the first stones were laid.',
+            },
+            {
+                type: 'paragraph',
+                text: 'But I had something in mind.',
+            },
+            {
+                type: 'paragraph',
+                text: 'For years, I had been slowly shaping an idea of what I wanted to do. And now, partly because of the circumstances and partly because that blurry idea had finally started to make sense, I thought:',
+            },
+            {
+                type: 'paragraph',
+                parts: [{ text: 'If not now, then when?', emphasis: 'italic' }],
+            },
+            {
+                type: 'paragraph',
+                text: 'So, on April 1st, 2018, Mighty Stone began.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Even the name took me quite a while to figure out.',
+            },
+            {
+                type: 'paragraph',
+                text: 'I imagined a collection of different stones, each with its own shape, color, character, and value. Some ordinary, some precious, but all belonging to the same collection.',
+            },
+            {
+                type: 'paragraph',
+                text: 'There was also a little idea behind it that I really liked.',
+            },
+            {
+                type: 'paragraph',
+                text: 'A single stone might not seem like much. But put enough stones together, and you could build a castle, a pyramid, or even the Great Wall of China.',
+            },
+            {
+                type: 'paragraph',
+                text: 'That was the spirit of Mighty Stone.',
+            },
+            {
+                type: 'paragraph',
+                text: 'And so, I started collecting stones.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Not long after, I managed to convince a few friends and people I knew to join the journey. We started small, carrying whatever experience we had gathered from our previous jobs, learning as we worked, making mistakes, fixing them, and occasionally getting our hands on projects a little bigger than anything we had done before.',
+            },
+            {
+                type: 'image',
+                src: 'img/ms04.jpg',
+                alt: 'Mighty Stone team photo in front of a wooden house',
+                caption: 'Some of the early stones in the collection.',
+            },
+            {
+                type: 'paragraph',
+                text: 'We kept working, learning, and building. Slowly putting together a team, a portfolio, relationships with clients, and something that could eventually be called a studio.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Looking back, those early days were quite something.',
+            },
+            {
+                type: 'paragraph',
+                text: 'We did not have much. No grand system, no impressive office, no perfectly planned future. Just a lot of passion and a strong belief that somehow, if we kept going, things would get better.',
+            },
+            {
+                type: 'image',
+                src: 'img/ms02.jpg',
+                alt: 'Mighty Stone team holding lucky money envelopes',
+                caption: 'Not much to begin with, except passion and each other.',
+            },
+            {
+                type: 'paragraph',
+                text: 'And perhaps that belief was the most valuable thing we had.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Because the journey was certainly not all sunshine and rainbows.',
+            },
+            {
+                type: 'paragraph',
+                text: 'People came and went. Some projects turned out great, while others were simply good enough to get the job done. We made decisions that worked and plenty that did not. There were difficult moments, unexpected changes, and lessons that were not always pleasant to learn.',
+            },
+            {
+                type: 'paragraph',
+                text: 'But we kept going.',
+            },
+            {
+                type: 'paragraph',
+                text: 'And after nearly eight years, the difference between the Mighty Stone of those early days and the Mighty Stone of today is something I can clearly see.',
+            },
+            {
+                type: 'image',
+                src: 'img/ms01.jpg',
+                alt: 'Mighty Stone team gathered around a fire pit outdoors',
+                caption: 'Growing up together, one year at a time.',
+            },
+            {
+                type: 'paragraph',
+                text: 'We have grown up.',
+            },
+            {
+                type: 'paragraph',
+                text: 'What began as a small group of young creatives running mostly on passion has gradually become a more professional and stable creative studio. We have built better workflows, clearer standards, stronger capabilities, and a much better understanding of how we want to work.',
+            },
+            {
+                type: 'paragraph',
+                text: 'More importantly, we have started to see beyond simply completing projects.',
+            },
+            {
+                type: 'paragraph',
+                text: 'We now have a clearer vision of what we want to become, how we want to serve our clients, and how the things we create can bring real value to businesses, people, and everyday life.',
+            },
+            {
+                type: 'image',
+                src: 'img/ms05.jpg',
+                alt: 'Mighty Stone team dressed up at an event',
+                caption: 'The Mighty Stone of today.',
+                objectPosition: 'center 30%',
+            },
+            {
+                type: 'paragraph',
+                text: 'Of course, we are still figuring things out.',
+            },
+            {
+                type: 'paragraph',
+                text: 'There are still plenty of things to improve, new challenges to overcome, and ideas we have not yet brought to life. Mighty Stone will keep changing, learning, and hopefully becoming a little better with every passing year.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Sometimes, I think back to that small apartment in 2018.',
+            },
+            {
+                type: 'paragraph',
+                text: 'One guy. One computer. A few tiny projects. And an idea that was probably a little bigger than what he could handle at the time.',
+            },
+            {
+                type: 'image',
+                src: 'img/ms03.jpg',
+                alt: 'Viet Le Duy looking up under a glass roof',
+                caption: 'Still looking for the next stone.',
+                objectPosition: 'center 35%',
+            },
+            {
+                type: 'paragraph',
+                text: 'It is quite something to see how far those first few stones have taken us.',
+            },
+            {
+                type: 'paragraph',
+                text: 'And the collection is still growing.',
+            },
+            {
+                type: 'paragraph',
+                parts: [{ text: 'There are many more stones to find, many more things to build, and hopefully, many more stories worth telling.', emphasis: 'bold' }],
+            },
+            {
+                type: 'paragraph',
+                parts: [
+                    { text: 'Visit Mighty Stone at ' },
+                    { text: 'mightystone.vn', href: 'https://mightystone.vn/' },
+                    { text: '.' },
+                ],
+            },
+        ],
+        bodyBlocksVi: [
+            {
+                type: 'paragraph',
+                text: 'Sau một số năm làm việc tại các công ty, chuyện gì đến rồi cũng đã đến. Công ty gần nhất mà mình làm việc, DRAV, đã tạm dừng hoạt động. Và thế là mình bắt đầu những ngày tháng phải tự lo cho bản thân.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Mình chuyển đến một căn hộ chung cư nhỏ, sống cùng một người bạn. Cũng chính tại nơi này, những viên gạch đầu tiên của Mighty Stone đã được đặt xuống.',
+            },
+            {
+                type: 'image',
+                src: 'img/mightystone01.JPG',
+                alt: 'Góc làm việc đầu tiên của Mighty Stone trong căn hộ nhỏ',
+                caption: 'Căn hộ nhỏ nơi những viên đá đầu tiên được đặt xuống.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Trong căn hộ nhỏ ấy, mình bắt đầu với một chiếc máy tính, một vài mối quan hệ ít ỏi và những dự án nhỏ giọt, chút xíu xiu, nhưng cũng đủ để giúp mình vượt qua những năm tháng đầu tiên.',
+            },
+            {
+                type: 'paragraph',
+                parts: [
+                    { text: 'Mình đã nghĩ: ' },
+                    { text: '"Nếu không phải lúc này, thì còn lúc nào khác?"', emphasis: 'italic' },
+                ],
+            },
+            {
+                type: 'paragraph',
+                text: 'Thời điểm đó, một phần vì hoàn cảnh, nhưng một phần cũng vì những ý tưởng mà mình ấp ủ từ lâu đã dần hiện ra rõ ràng hơn. Mình cảm thấy đã đến lúc phải thực sự bắt tay vào làm.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Và thế là, ngày 01 tháng 04 năm 2018, Mighty Stone ra đời.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Ngay cả cái tên Mighty Stone cũng là thứ khiến mình mất khá nhiều thời gian để suy nghĩ.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Ý tưởng ban đầu của mình là xây dựng một tập thể được tạo nên từ nhiều viên đá khác nhau. Đá thì có rất nhiều loại, với hình dáng, màu sắc, đặc tính và giá trị riêng biệt. Có những viên đá bình thường, cũng có những loại đá quý hiếm. Mình hình dung Mighty Stone giống như một bộ sưu tập những viên đá như thế.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Ngoài ra, cái tên còn có một ẩn ý khá vui mà mình rất thích.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Một viên đá riêng lẻ có thể nhỏ bé và chẳng làm được gì nhiều. Nhưng khi tập hợp đủ những viên đá lại với nhau, người ta có thể xây nên những lâu đài, kim tự tháp, hay thậm chí cả Vạn Lý Trường Thành.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Đó cũng chính là tinh thần mà mình muốn gửi gắm vào Mighty Stone.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Và cứ thế, Mighty Stone bắt đầu hành trình góp nhặt những viên đá đầu tiên.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Không lâu sau đó, mình đã rủ rê được một vài người bạn, một số anh em quen biết để cùng nhau làm việc. Chúng mình bắt đầu với những kinh nghiệm ít ỏi tích lũy được từ các công ty cũ, vừa làm vừa học, vừa thử nghiệm, mắc sai lầm rồi lại rút kinh nghiệm. Thỉnh thoảng, chúng mình lại may mắn có được một vài dự án lớn hơn những gì từng thực hiện trước đó, và cứ thế từng bước trưởng thành.',
+            },
+            {
+                type: 'image',
+                src: 'img/ms04.jpg',
+                alt: 'Ảnh tập thể Mighty Stone trước một ngôi nhà gỗ',
+                caption: 'Những viên đá đầu tiên trong bộ sưu tập.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Chúng mình không ngừng làm việc, học hỏi và xây dựng mọi thứ, từ đội ngũ, năng lực chuyên môn cho đến portfolio và những mối quan hệ với khách hàng.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Nhớ lại những ngày đầu tiên, thật vui vì lúc ấy chúng mình chẳng có gì nhiều ngoài đam mê và một niềm tin mãnh liệt rằng rồi một ngày, mọi thứ sẽ tốt đẹp hơn.',
+            },
+            {
+                type: 'image',
+                src: 'img/ms02.jpg',
+                alt: 'Tập thể Mighty Stone cầm bao lì xì',
+                caption: 'Chẳng có gì nhiều, ngoài đam mê và những người đồng hành.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Có lẽ cũng chính nhờ niềm tin ấy mà mình vẫn tiếp tục hành trình này cho đến tận hôm nay.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Tất nhiên, con đường xây dựng Mighty Stone không phải lúc nào cũng trải đầy hoa hồng.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Chúng mình cũng có những người đến rồi đi. Có những dự án được hoàn thành tốt đẹp, nhưng cũng có những sản phẩm chưa thật sự xuất sắc hay đáng nhớ. Có những quyết định đúng đắn, những sai lầm và cả những bài học mà phải đến rất lâu sau mình mới thực sự hiểu được giá trị của chúng.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Thế nhưng, sau gần tám năm phát triển, khi nhìn lại Mighty Stone của những ngày đầu và Mighty Stone của hôm nay, mình có thể thấy một khoảng cách rất lớn.',
+            },
+            {
+                type: 'image',
+                src: 'img/ms01.jpg',
+                alt: 'Tập thể Mighty Stone quây quần bên bếp lửa ngoài trời',
+                caption: 'Cùng nhau trưởng thành qua từng năm.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Chúng mình đã thực sự trưởng thành.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Mighty Stone ngày hôm nay không còn là một nhóm sáng tạo non trẻ chỉ làm việc bằng ngọn lửa đam mê bừng cháy, đôi khi cũng khá bập bùng và thiếu ổn định.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Thay vào đó là một Creative Studio chuyên nghiệp và vững vàng hơn, với những quy trình làm việc, định hướng phát triển và tiêu chuẩn chất lượng ngày càng rõ ràng.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Quan trọng hơn, chúng mình đã dần định hình được tầm nhìn về tương lai, về cách phục vụ khách hàng, cũng như cách tạo ra những sản phẩm sáng tạo không chỉ đẹp hay ấn tượng, mà còn mang lại giá trị thực tế cho doanh nghiệp, con người và cuộc sống.',
+            },
+            {
+                type: 'image',
+                src: 'img/ms05.jpg',
+                alt: 'Tập thể Mighty Stone tại một sự kiện',
+                caption: 'Mighty Stone của hôm nay.',
+                objectPosition: 'center 30%',
+            },
+            {
+                type: 'paragraph',
+                text: 'Dĩ nhiên, vẫn còn rất nhiều điều phải học hỏi và hoàn thiện.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Hành trình của Mighty Stone sẽ tiếp tục với những thay đổi, những thử nghiệm và cả những lần nâng cấp chính mình. Chúng mình sẽ tiếp tục xây dựng một tập thể ngày càng vững mạnh, phát triển bền vững và không ngừng mở rộng những điều mà mình có thể làm được.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Đôi khi, nhìn lại căn hộ nhỏ ở Bình Thạnh năm ấy, mình vẫn thấy thật thú vị.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Một chiếc máy tính. Một vài dự án nhỏ. Một ít mối quan hệ. Và một ý tưởng có lẽ còn lớn hơn rất nhiều so với khả năng của mình ở thời điểm đó.',
+            },
+            {
+                type: 'image',
+                src: 'img/ms03.jpg',
+                alt: 'Viet Le Duy nhìn lên dưới mái kính',
+                caption: 'Vẫn đang đi tìm viên đá tiếp theo.',
+                objectPosition: 'center 35%',
+            },
+            {
+                type: 'paragraph',
+                text: 'Vậy mà những viên đá đầu tiên ấy đã đưa chúng mình đi được một chặng đường khá xa.',
+            },
+            {
+                type: 'paragraph',
+                text: 'Và bộ sưu tập ấy vẫn đang tiếp tục lớn lên.',
+            },
+            {
+                type: 'paragraph',
+                parts: [{ text: 'Vẫn còn rất nhiều viên đá để tìm kiếm, nhiều điều thú vị để xây dựng, và hy vọng sẽ còn thật nhiều câu chuyện hay để kể cho mọi người nghe.', emphasis: 'bold' }],
+            },
+            {
+                type: 'paragraph',
+                parts: [
+                    { text: 'Ghé thăm Mighty Stone tại ' },
+                    { text: 'mightystone.vn', href: 'https://mightystone.vn/' },
+                    { text: '.' },
+                ],
+            },
+        ],
     },
     5: {
         title: 'Viet Le Duy - Creative Director',
@@ -760,6 +1106,7 @@ const chapterData = {
 };
 
 let activeChapterId = '1';
+let renderedChapterState = { id: '1', locked: false };
 let chapterScrollAnimationFrame = null;
 let moveUpScrollAnimationFrame = null;
 
@@ -925,13 +1272,38 @@ function syncChapterButtons(chapterId) {
     });
 }
 
+function createRichTextNode(part) {
+    let node = document.createTextNode(part.text);
+
+    if (part.emphasis === 'italic' || part.emphasis === 'bold') {
+        const wrapper = document.createElement(part.emphasis === 'italic' ? 'em' : 'strong');
+        wrapper.appendChild(node);
+        node = wrapper;
+    }
+
+    if (part.href) {
+        const link = document.createElement('a');
+        link.href = part.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.appendChild(node);
+        node = link;
+    }
+
+    return node;
+}
+
 function renderChapterBody(chapter) {
     if (!chapterStoryBody) {
         return;
     }
 
-    if (Array.isArray(chapter.bodyBlocks) && chapter.bodyBlocks.length) {
-        const nodes = chapter.bodyBlocks
+    const localizedBlocks = currentLanguage === 'vi' && Array.isArray(chapter.bodyBlocksVi) && chapter.bodyBlocksVi.length
+        ? chapter.bodyBlocksVi
+        : chapter.bodyBlocks;
+
+    if (Array.isArray(localizedBlocks) && localizedBlocks.length) {
+        const nodes = localizedBlocks
             .map(block => {
                 if (!block || typeof block !== 'object') {
                     return null;
@@ -958,6 +1330,16 @@ function renderChapterBody(chapter) {
                     }
 
                     return figure;
+                }
+
+                if (block.type === 'paragraph' && Array.isArray(block.parts) && block.parts.length) {
+                    const paragraphNode = document.createElement('p');
+                    block.parts.forEach(part => {
+                        if (part && part.text) {
+                            paragraphNode.appendChild(createRichTextNode(part));
+                        }
+                    });
+                    return paragraphNode;
                 }
 
                 if (block.type === 'paragraph' && block.text) {
@@ -992,6 +1374,7 @@ function renderChapterBody(chapter) {
 function renderChapter(chapterId, options = {}) {
     const chapter = getChapter(chapterId);
     const isLocked = Boolean(chapter.locked || options.locked);
+    renderedChapterState = { id: String(chapterId), locked: isLocked };
 
     if (chapterStoryKicker) {
         chapterStoryKicker.textContent = chapter.kicker;
@@ -1405,6 +1788,8 @@ if (languageToggle) {
     languageToggle.addEventListener('click', () => {
         currentLanguage = currentLanguage === 'en' ? 'vi' : 'en';
         localStorage.setItem('vld-language', currentLanguage);
+        // Chapters with a separate Vietnamese body need a fresh render, not just text-node translation.
+        renderChapter(renderedChapterState.id, { locked: renderedChapterState.locked });
         translateSite();
     });
 }

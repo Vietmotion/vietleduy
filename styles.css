@@ -1505,6 +1505,21 @@ body[data-theme="dark"] .theme-toggle::after {
     margin: 0;
 }
 
+.chapter-story-body strong {
+    color: var(--page-text);
+    font-weight: 600;
+}
+
+.chapter-story-body a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.chapter-story-body a:hover {
+    text-decoration-thickness: 2px;
+}
+
 .chapter-story-media {
     margin: 0.25rem 0 0.35rem;
     display: grid;
