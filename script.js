@@ -27,68 +27,21 @@ const artSelectedMeta = document.getElementById('artSelectedMeta');
 const artSelectedDescription = document.getElementById('artSelectedDescription');
 const artSelectedTags = document.getElementById('artSelectedTags');
 const artSelectedImage = document.getElementById('artSelectedImage');
+const artSelectedVideo = document.getElementById('artSelectedVideo');
+const artVideoError = document.getElementById('artVideoError');
 const artTurntableVisual = document.getElementById('artTurntableVisual');
 const artVinylStack = document.getElementById('artVinylStack');
-const artVinylStage = document.querySelector('.art-vinyl-stage');
 const artFullviewButton = document.getElementById('artFullviewButton');
 const artModal = document.getElementById('artModal');
 const artModalClose = document.getElementById('artModalClose');
 const artModalImage = document.getElementById('artModalImage');
 const artModalCaption = document.getElementById('artModalCaption');
 
-let currentArtId = 'lola-trip';
+let currentArtId = 'music-box';
 let currentLanguage = localStorage.getItem('vld-language') === 'vi' ? 'vi' : 'en';
 const siteTranslations = window.VLD_TRANSLATIONS || {};
 const originalTextNodes = new WeakMap();
 const originalAttributes = new WeakMap();
-let showcaseSnapTimeout = null;
-let isShowcaseSnapping = false;
-let lastGalleryScrollY = window.scrollY || 0;
-
-artVinylButtons.forEach((button, index) => {
-    const centerIndex = (artVinylButtons.length - 1) / 2;
-    const spreadIndex = index - centerIndex;
-    const depth = index * 1.25;
-    const isFirst = index === 0;
-    const isLast = index === artVinylButtons.length - 1;
-
-    let edgeHoverShift = 0;
-    let edgeSelectShift = 0;
-
-    if (isFirst) {
-        edgeHoverShift = 1.15;
-        edgeSelectShift = 2.05;
-    } else if (isLast) {
-        edgeHoverShift = -1.15;
-        edgeSelectShift = -2.05;
-    }
-
-    button.style.setProperty('--stack-x', `${spreadIndex * 0.95}rem`);
-    button.style.setProperty('--stack-y', `${Math.abs(spreadIndex) * 0.08}rem`);
-    button.style.setProperty('--stack-z', `${depth}px`);
-    button.style.setProperty('--stack-rot-x', `${10 + Math.abs(spreadIndex) * 0.14}deg`);
-    button.style.setProperty('--stack-rot-y', `${spreadIndex * 2.15}deg`);
-    button.style.setProperty('--stack-rot-z', `${spreadIndex * 0.12}deg`);
-    button.style.setProperty('--stack-order', String(100 - Math.abs(spreadIndex)));
-    button.style.setProperty('--edge-hover-shift', `${edgeHoverShift}rem`);
-    button.style.setProperty('--edge-select-shift', `${edgeSelectShift}rem`);
-});
-
-function updateArtStackGutters() {
-    if (!artVinylStack || !artVinylButtons.length) {
-        return;
-    }
-
-    const sampleCard = artVinylButtons[0];
-    const gutter = Math.max(18, (artVinylStack.clientWidth - sampleCard.offsetWidth) / 2);
-    artVinylStack.style.paddingLeft = `${gutter}px`;
-    artVinylStack.style.paddingRight = `${gutter}px`;
-}
-
-function isGalleryPageActive() {
-    const activePage = document.querySelector('.page.active');
-    return activePage?.id === 'gallery';
-}
 
 function normalizeTranslationKey(value) {
     return value.replace(/\s+/g, ' ').trim();
@@ -185,60 +138,34 @@ function translateSite(root = document) {
     }
 }
 
-function shouldAutoScrollOnHover(button) {
-    if (!artVinylStack || !button) {
-        return false;
-    }
-
-    const stackRect = artVinylStack.getBoundingClientRect();
-    const buttonRect = button.getBoundingClientRect();
-    const edgeTrigger = Math.max(72, stackRect.width * 0.18);
-    const nearLeft = buttonRect.left <= stackRect.left + edgeTrigger;
-    const nearRight = buttonRect.right >= stackRect.right - edgeTrigger;
-
-    return nearLeft || nearRight;
-}
-
-function maybeSnapToShowcase() {
-    if (!artVinylStage || !isGalleryPageActive() || isShowcaseSnapping) {
-        return;
-    }
-
-    const currentScrollY = window.scrollY || 0;
-    if (currentScrollY <= 180) {
-        return;
-    }
-
-    const stageRect = artVinylStage.getBoundingClientRect();
-    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-    const stickyTopOffset = viewportHeight >= 1000 ? 56 : 28;
-    const isPartiallyCrossed = stageRect.top < viewportHeight * 0.28 && stageRect.bottom > viewportHeight * 0.58;
-    const isNearStage = stageRect.top < viewportHeight * 0.7 && stageRect.bottom > viewportHeight * 0.3;
-    const isMisaligned = Math.abs(stageRect.top - stickyTopOffset) > 20;
-
-    if (!isPartiallyCrossed || !isNearStage || !isMisaligned) {
-        return;
-    }
-
-    const targetTop = Math.max(0, window.scrollY + stageRect.top - stickyTopOffset);
-    if (targetTop <= currentScrollY) {
-        return;
-    }
-
-    isShowcaseSnapping = true;
-    window.scrollTo({ top: targetTop, behavior: 'smooth' });
-
-    window.setTimeout(() => {
-        isShowcaseSnapping = false;
-    }, 900);
-}
-
 const artPieces = {
+    'music-box': {
+        title: 'Music Box',
+        type: 'Motion',
+        meta: 'Motion',
+        description: [
+            'Music Box is a personal 3D animation project built around a wooden box that opens to reveal a miniature world of sound and motion. Its parts emerge, assemble, and move to the music, surrounded by aged wood, brass surfaces, and warm light.',
+            'The project explores procedural workflows in Houdini, from modeling and material creation to a blooming flower and a music-box mechanism with pins arranged from MIDI data. Rendering was completed in Karma, with compositing in Fusion.',
+            'What began as a simple lid-opening experiment grew into an exploration of the complete 3D production process, bringing technical details together to capture the curiosity of watching a small, intricate object come to life.',
+        ],
+        video: 'art/music-box-web.mp4',
+        coverImage: 'art/Houdini Music Box-thumbnail.jpg',
+        tags: ['Motion', '3D Art'],
+    },
+    'mid-autumn-lion-dance': {
+        title: 'Mid-Autumn Lion Dance',
+        type: 'Painting',
+        meta: 'Painting · 2026',
+        description: 'This piece brings me back to childhood Mid-Autumn nights, glowing with lanterns and alive with the sound and excitement of lion dances. Back then, before screens and distractions filled so much of our time, the magic was simply being there together.',
+        image: 'art/2026 Mua Lan Trung Thu.png',
+        alt: 'A lion dance beneath lanterns and fireworks',
+        tags: ['Painting', 'Mid-Autumn', 'Lion Dance'],
+    },
     'lola-trip': {
         title: 'Lola Trip',
         type: '3D Art',
         meta: 'Featured 3D work · 2026',
-        description: 'The first piece in the stack and the opening note for the 3D side of the archive.',
+        description: 'Inspired by the flying car in Harry Potter, Lola Trip imagines a journey where an ordinary car takes flight into a strange and unexpected world.',
         image: 'art/Lola Trip.png',
         coverImage: 'art/Lola Trip.png',
         alt: 'Lola Trip 3D artwork',
@@ -249,7 +176,7 @@ const artPieces = {
         title: 'Room of Shelby',
         type: '3D Art',
         meta: '3D interior scene · 2026',
-        description: 'A cinematic interior frame with atmosphere and narrative lighting.',
+        description: 'Room of Shelby is a small tribute to the atmosphere of Peaky Blinders, created after spending some time in the world of the Shelby family.',
         image: 'art/Room of Shelby 16x9.png',
         coverImage: 'art/Room of Shelby 16x9.png',
         tags: ['3D Art', 'Interior', 'Cinematic'],
@@ -259,7 +186,7 @@ const artPieces = {
         title: 'Omni Warrior',
         type: '3D Art',
         meta: 'Character concept render · 2026',
-        description: 'A stylized warrior composition with strong character silhouette and mood.',
+        description: 'Omni Warrior is a glimpse of a theme I would like to explore further: the encounters and tensions between humans, AI, and humanoids. Perhaps this is the beginning of a series.',
         image: 'art/Omni Warrior.png',
         coverImage: 'art/Omni Warrior.png',
         tags: ['3D Art', 'Character', 'Concept'],
@@ -269,7 +196,7 @@ const artPieces = {
         title: 'Temple of Anubis',
         type: '3D Art',
         meta: 'Environment render · 2022',
-        description: 'A world-building piece focused on monumental architecture and atmosphere.',
+        description: 'Inspired by Anubis, the ancient Egyptian god associated with the dead and the journey to the afterlife, this temple imagines a place where the monumental and the mysterious meet. A quiet threshold between worlds, watched over by an ancient presence.',
         image: 'art/2022-Temple of Anubis.png',
         coverImage: 'art/2022-Temple of Anubis.png',
         tags: ['3D Art', 'Environment', 'Anubis'],
@@ -279,7 +206,7 @@ const artPieces = {
         title: 'Dune Monster',
         type: '3D Art',
         meta: 'Creature concept render · 2025',
-        description: 'A creature-focused 3D concept built around silhouette, texture, and atmosphere.',
+        description: 'Giant monsters both frighten and fascinate me. Dune Monster is one way of exploring that feeling, and probably not the last giant creature to appear in my work.',
         image: 'art/Dune monster_2025.png',
         coverImage: 'art/Dune monster_2025.png',
         tags: ['3D Art', 'Creature', 'Concept'],
@@ -289,7 +216,7 @@ const artPieces = {
         title: 'Too Much Vaping Today',
         type: '3D Art',
         meta: 'Character scene render · 2026',
-        description: 'A stylized 3D composition with a playful title and moody scene construction.',
+        description: 'No big story behind this one. Just an experiment with color, mood, and a little too much vapor.',
         image: 'art/ToMuch Vaping Today.png',
         coverImage: 'art/ToMuch Vaping Today.png',
         tags: ['3D Art', 'Scene', 'Character'],
@@ -337,12 +264,13 @@ const artPieces = {
     },
 };
 
-artVinylButtons.forEach(button => {
+artVinylButtons.forEach((button, index) => {
     const piece = artPieces[button.dataset.artId];
     if (!piece) {
         return;
     }
 
+    button.style.setProperty('--sleeve-order', String(artVinylButtons.length - index));
     const coverImage = piece.coverImage || piece.image;
     if (coverImage) {
         button.style.setProperty('--vinyl-cover', `url("${coverImage}")`);
@@ -1166,6 +1094,13 @@ async function loadBlogPostIfNeeded(pageName, targetPage) {
 }
 
 async function navigateTo(pageName) {
+    if (pageName !== 'gallery' && artSelectedVideo) {
+        artSelectedVideo.pause();
+        if (artModal && !artModal.hidden) {
+            closeArtModal();
+        }
+    }
+
     // Hide all pages
     document.querySelectorAll('.page').forEach(page => {
         page.classList.remove('active');
@@ -1216,6 +1151,9 @@ function applyBlogFilters() {
     let visibleCount = 0;
 
     blogCards.forEach(card => {
+        if (card.hidden) {
+            return;
+        }
         const language = card.dataset.language || '';
         const searchableText = card.textContent.toLowerCase();
         const matchesQuery = !query || searchableText.includes(query);
@@ -1540,14 +1478,21 @@ function updateMoveUpButtonVisibility() {
     moveUpButton.classList.toggle('is-visible', shouldShow);
 }
 
-function renderArtPiece(artId, options = {}) {
-    const shouldAutoScroll = options.autoScroll !== false;
+function renderArtPiece(artId) {
     const piece = artPieces[artId];
 
     if (!piece) {
         return;
     }
 
+    if (currentArtId !== artId) {
+        if (artModal && !artModal.hidden) {
+            closeArtModal();
+        }
+        if (artSelectedVideo) {
+            artSelectedVideo.pause();
+        }
+    }
     currentArtId = artId;
 
     artVinylButtons.forEach(button => {
@@ -1566,19 +1511,20 @@ function renderArtPiece(artId, options = {}) {
     }
 
     if (artSelectedDescription) {
-        artSelectedDescription.textContent = piece.description;
+        const paragraphs = Array.isArray(piece.description) ? piece.description : [piece.description];
+        artSelectedDescription.replaceChildren(...paragraphs.map(text => {
+            const paragraph = document.createElement('p');
+            paragraph.textContent = text;
+            return paragraph;
+        }));
     }
 
     if (artSelectedTags) {
         artSelectedTags.innerHTML = piece.tags.map(tag => `<span>${tag}</span>`).join('');
     }
 
-    if (artTurntableVisual) {
-        artTurntableVisual.style.background = piece.background;
-    }
-
     if (artSelectedImage) {
-        if (piece.image) {
+        if (piece.image && !piece.video) {
             artSelectedImage.src = piece.image;
             artSelectedImage.alt = piece.alt || piece.title;
             artSelectedImage.hidden = false;
@@ -1587,21 +1533,22 @@ function renderArtPiece(artId, options = {}) {
         }
     }
 
+    if (artSelectedVideo) {
+        artSelectedVideo.hidden = !piece.video;
+        if (artVideoError) {
+            artVideoError.hidden = !piece.video || !artSelectedVideo.error;
+        }
+        if (piece.video && artSelectedVideo.getAttribute('src') !== piece.video) {
+            artSelectedVideo.src = piece.video;
+            artSelectedVideo.poster = piece.coverImage;
+        }
+    }
+    if (artTurntableVisual) {
+        artTurntableVisual.classList.toggle('has-video', Boolean(piece.video));
+    }
+
     translateSite(document.getElementById('gallery'));
 
-    const selectedButton = artVinylButtons.find(button => button.dataset.artId === artId);
-    if (selectedButton && artVinylStack && shouldAutoScroll) {
-        requestAnimationFrame(() => {
-            const targetLeft = selectedButton.offsetLeft - ((artVinylStack.clientWidth - selectedButton.offsetWidth) / 2);
-            const maxLeft = Math.max(0, artVinylStack.scrollWidth - artVinylStack.clientWidth);
-            const clampedLeft = Math.max(0, Math.min(targetLeft, maxLeft));
-
-            artVinylStack.scrollTo({
-                left: clampedLeft,
-                behavior: 'smooth',
-            });
-        });
-    }
 }
 
 function openArtModal() {
@@ -1610,15 +1557,27 @@ function openArtModal() {
     }
 
     const piece = artPieces[currentArtId];
-    if (!piece || !piece.image) {
+    if (!piece || (!piece.image && !piece.video)) {
         return;
     }
 
-    artModalImage.src = piece.image;
-    artModalImage.alt = piece.alt || piece.title;
+    if (piece.video) {
+        if (!artSelectedVideo || !artModalCaption || !artVideoError) {
+            return;
+        }
+        artSelectedVideo.pause();
+        artModalImage.hidden = true;
+        artModalCaption.before(artSelectedVideo, artVideoError);
+    } else {
+        artModalImage.hidden = false;
+        artModalImage.src = piece.image;
+        artModalImage.alt = piece.alt || piece.title;
+    }
 
     if (artModalCaption) {
-        artModalCaption.textContent = `${piece.title} · ${piece.type}`;
+        const title = currentLanguage === 'vi' ? (siteTranslations[piece.title] || piece.title) : piece.title;
+        const type = currentLanguage === 'vi' ? (siteTranslations[piece.type] || piece.type) : piece.type;
+        artModalCaption.textContent = `${title} · ${type}`;
     }
 
     artModal.hidden = false;
@@ -1630,6 +1589,13 @@ function closeArtModal() {
         return;
     }
 
+    if (artSelectedVideo && artTurntableVisual && artModal.contains(artSelectedVideo)) {
+        artSelectedVideo.pause();
+        artTurntableVisual.insertBefore(artSelectedVideo, artFullviewButton);
+        if (artVideoError) {
+            artTurntableVisual.insertBefore(artVideoError, artFullviewButton);
+        }
+    }
     artModal.hidden = true;
     document.body.style.overflow = '';
 }
@@ -1693,20 +1659,102 @@ if (moveUpButton) {
     });
 }
 
+if (artVinylStack) {
+    let scrollFrame = null;
+    let scrollSpeed = 0;
+    let lastFrameTime = null;
+    let scrollRemainder = 0;
+
+    function stopEdgeScroll() {
+        if (scrollFrame !== null) {
+            cancelAnimationFrame(scrollFrame);
+            scrollFrame = null;
+        }
+        lastFrameTime = null;
+        scrollRemainder = 0;
+    }
+
+    function scrollArtStack(time) {
+        if (!artVinylStack.offsetHeight || document.activeElement?.matches('.art-vinyl-piece:focus-visible')) {
+            stopEdgeScroll();
+            return;
+        }
+
+        if (lastFrameTime !== null) {
+            const elapsed = Math.min((time - lastFrameTime) / 1000, 0.05);
+            scrollRemainder += scrollSpeed * elapsed;
+            const distance = Math.trunc(scrollRemainder);
+            scrollRemainder -= distance;
+            artVinylStack.scrollTop += distance;
+        }
+        lastFrameTime = time;
+
+        const maxScroll = artVinylStack.scrollHeight - artVinylStack.clientHeight;
+        if ((scrollSpeed < 0 && artVinylStack.scrollTop <= 0) ||
+            (scrollSpeed > 0 && artVinylStack.scrollTop >= maxScroll)) {
+            stopEdgeScroll();
+            return;
+        }
+        scrollFrame = requestAnimationFrame(scrollArtStack);
+    }
+
+    artVinylStack.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            stopEdgeScroll();
+            return;
+        }
+
+        const rect = artVinylStack.getBoundingClientRect();
+        const edge = Math.min(88, rect.height * 0.2);
+        const topDistance = event.clientY - rect.top;
+        const bottomDistance = rect.bottom - event.clientY;
+        if (topDistance < edge) {
+            scrollSpeed = -140 - 160 * (1 - Math.max(0, topDistance) / edge);
+        } else if (bottomDistance < edge) {
+            scrollSpeed = 140 + 160 * (1 - Math.max(0, bottomDistance) / edge);
+        } else {
+            stopEdgeScroll();
+            return;
+        }
+
+        if (scrollFrame === null) {
+            scrollFrame = requestAnimationFrame(scrollArtStack);
+        }
+    });
+
+    artVinylStack.addEventListener('pointerleave', stopEdgeScroll);
+    artVinylStack.addEventListener('pointercancel', stopEdgeScroll);
+    artVinylStack.addEventListener('wheel', stopEdgeScroll, { passive: true });
+}
+
 artVinylButtons.forEach(button => {
     button.addEventListener('mouseenter', () => {
-        renderArtPiece(button.dataset.artId, {
-            autoScroll: shouldAutoScrollOnHover(button),
-        });
+        if (document.activeElement?.matches('.art-vinyl-piece:focus-visible')) {
+            return;
+        }
+        renderArtPiece(button.dataset.artId);
     });
 
     button.addEventListener('click', () => {
-        renderArtPiece(button.dataset.artId, { autoScroll: true });
+        renderArtPiece(button.dataset.artId);
+    });
+
+    button.addEventListener('focus', () => {
+        renderArtPiece(button.dataset.artId);
     });
 });
 
 if (artFullviewButton) {
     artFullviewButton.addEventListener('click', openArtModal);
+}
+
+if (artSelectedVideo && artVideoError) {
+    artSelectedVideo.addEventListener('loadstart', () => {
+        artVideoError.hidden = true;
+    });
+    artSelectedVideo.addEventListener('error', () => {
+        artVideoError.hidden = false;
+    });
 }
 
 if (artModalClose) {
@@ -1728,7 +1776,6 @@ window.addEventListener('keydown', event => {
 });
 
 if (artVinylButtons.length) {
-    updateArtStackGutters();
     renderArtPiece(artVinylButtons[0].dataset.artId);
 }
 
@@ -1736,40 +1783,8 @@ if (window.scrollX !== 0) {
     window.scrollTo({ left: 0, top: window.scrollY, behavior: 'auto' });
 }
 
-window.addEventListener('resize', updateArtStackGutters);
-
 window.addEventListener('scroll', () => {
     updateMoveUpButtonVisibility();
-
-    const currentScrollY = window.scrollY || 0;
-    const isScrollingUp = currentScrollY < lastGalleryScrollY;
-    lastGalleryScrollY = currentScrollY;
-
-    if (isScrollingUp || currentScrollY <= 180) {
-        if (showcaseSnapTimeout) {
-            window.clearTimeout(showcaseSnapTimeout);
-            showcaseSnapTimeout = null;
-        }
-
-        if (isShowcaseSnapping) {
-            window.scrollTo({ top: currentScrollY, behavior: 'instant' });
-            isShowcaseSnapping = false;
-        }
-
-        return;
-    }
-
-    if (showcaseSnapTimeout) {
-        window.clearTimeout(showcaseSnapTimeout);
-    }
-
-    showcaseSnapTimeout = window.setTimeout(() => {
-        showcaseSnapTimeout = null;
-        if ((window.scrollY || 0) < currentScrollY) {
-            return;
-        }
-        maybeSnapToShowcase();
-    }, 180);
 }, { passive: true });
 
 if (themeToggle) {

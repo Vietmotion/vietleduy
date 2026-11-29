@@ -1,0 +1,20 @@
+Date: 2026-11-29
+Project: Viet Le Duy personal website
+
+What we did today:
+- Simplified the Art page with a vertical, layered artwork selector, edge auto-scroll, and a larger artwork display.
+- Added Mid-Autumn Lion Dance and the Music Box video with its thumbnail and bilingual description.
+- Ordered Dune Monster after Lola Trip, hid unfinished artwork placeholders, and added bilingual descriptions for the other visible artworks.
+- Centered the artwork information within a readable column and changed the full-view control to a two-headed arrow icon.
+- Redesigned the Blog page for light and dark themes, showing only the forthcoming creative journey article.
+- Reordered the navigation and added Featured Projects for Mighty Stone, Oniwire, and My Di with their images and external links.
+- Made the project links open in new tabs.
+
+Verification:
+- Checked the Art, Blog, and Featured Projects layouts on desktop and mobile, including light and dark themes.
+- Checked artwork descriptions, video and image full-view behavior, navigation, translations, and project link destinations.
+- Checked JavaScript syntax and Git diff formatting.
+
+Next suggested tasks:
+- Add the creative journey article when its text is ready.
+- Add further project information when available.

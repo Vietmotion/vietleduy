@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Viet Le Duy - Creative Director</title>
     <link rel="icon" type="image/png" href="img/vldlogo.png">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=art-fullview-icon-1">
 </head>
 <body data-theme="light">
     <!-- Navigation -->
@@ -29,8 +29,9 @@
         <button class="close-menu" id="closeMenu">&times;</button>
         <ul>
             <li><a href="#" data-page="home" class="nav-link">Home</a></li>
-            <li><a href="#" data-page="blog" class="nav-link">Blog</a></li>
             <li><a href="#" data-page="gallery" class="nav-link">Art</a></li>
+            <li><a href="#" data-page="featured-projects" class="nav-link">Featured Projects</a></li>
+            <li><a href="#" data-page="blog" class="nav-link">Blog</a></li>
             <li><a href="#" data-page="contact" class="nav-link">Contact</a></li>
         </ul>
     </div>
@@ -195,11 +196,56 @@
         </div>
     </div>
 
+    <!-- Featured Projects Page -->
+    <div id="featured-projects" class="page">
+        <div class="container blog-page featured-projects-page">
+            <header class="blog-page__header">
+                <h1>Featured Projects</h1>
+            </header>
+            <div class="featured-projects-intro">
+                <p>My creative passions have never stopped at making art. I love exploring, creating, and bringing different things together to discover new possibilities and turn the ordinary into something more.</p>
+                <p>I don't know whether these projects are truly successful. But sometimes, a creative journey filled with care and curiosity can be even more rewarding than the result.</p>
+            </div>
+            <div class="featured-projects-grid">
+                <article class="featured-project">
+                    <div class="featured-project__visual featured-project__visual--stone">
+                        <img src="img/mslogo02.png" alt="Mighty Stone logo" loading="lazy" decoding="async">
+                    </div>
+                    <div class="featured-project__details">
+                        <h2>Mighty Stone</h2>
+                        <a href="https://mightystone.vn/" target="_blank" rel="noreferrer noopener" aria-label="Visit website (opens in a new tab)">Visit website<span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+                <article class="featured-project">
+                    <div class="featured-project__visual">
+                        <img src="img/Oniwire-logo.jpg" alt="Oniwire logo" loading="lazy" decoding="async">
+                    </div>
+                    <div class="featured-project__details">
+                        <h2>Oniwire</h2>
+                        <a href="https://oniwire.app/" target="_blank" rel="noreferrer noopener" aria-label="Try Oniwire (opens in a new tab)">Try Oniwire<span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+                <article class="featured-project">
+                    <div class="featured-project__visual featured-project__visual--mydi">
+                        <img src="img/MyDi-01.png" alt="Mỹ Di avatar" loading="lazy" decoding="async">
+                    </div>
+                    <div class="featured-project__details">
+                        <h2>Mỹ Di</h2>
+                        <a href="https://www.youtube.com/@MyDi.singer" target="_blank" rel="noreferrer noopener" aria-label="Listen to Mỹ Di (opens in a new tab)">Listen to Mỹ Di<span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
     <!-- Blog Page -->
     <div id="blog" class="page">
-        <div class="container">
-            <h1 class="section-title">Thoughts & Insights</h1>
-            <div class="blog-controls">
+        <div class="container blog-page">
+            <header class="blog-page__header">
+                <h1>Blog</h1>
+                <p>Thoughts & Insights</p>
+            </header>
+            <div class="blog-controls" hidden>
                 <div class="blog-search-wrap">
                     <span class="blog-search-icon" aria-hidden="true">🔍</span>
                     <input id="blogSearchInput" class="blog-search-input" type="text" placeholder="Search blog posts..." aria-label="Search blog posts">
@@ -210,7 +256,7 @@
                 </div>
             </div>
             <div class="blog-grid">
-                <div class="blog-card" data-language="english" onclick="navigateTo('blog-post-1')">
+                <div class="blog-card" data-language="english" onclick="navigateTo('blog-post-1')" hidden>
                     <div class="blog-image">💭</div>
                     <div class="blog-content">
                         <div class="blog-meta">Jan 15, 2026 · 5 min read</div>
@@ -221,7 +267,7 @@
                     </div>
                 </div>
 
-                <div class="blog-card" data-language="english" onclick="navigateTo('blog-post-2')">
+                <div class="blog-card" data-language="english" onclick="navigateTo('blog-post-2')" hidden>
                     <div class="blog-image">🎯</div>
                     <div class="blog-content">
                         <div class="blog-meta">Jan 8, 2026 · 7 min read</div>
@@ -232,7 +278,7 @@
                     </div>
                 </div>
 
-                <div class="blog-card" data-language="vietnamese" onclick="navigateTo('blog-post-3')">
+                <div class="blog-card" data-language="vietnamese" onclick="navigateTo('blog-post-3')" hidden>
                     <div class="blog-image">🌟</div>
                     <div class="blog-content">
                         <div class="blog-meta">Dec 28, 2025 · 6 min read</div>
@@ -243,16 +289,17 @@
                     </div>
                 </div>
 
-                <div class="blog-card" data-language="vietnamese" onclick="navigateTo('blog-post-4')">
-                    <div class="blog-image">📚</div>
-                    <div class="blog-content">
-                        <div class="blog-meta">Dec 18, 2025 · 4 min read</div>
-                        <div class="blog-language-tag">Vietnamese</div>
-                        <h3>Lessons from 10 Years of Creative Direction</h3>
-                        <p>Reflections on a decade of building brands, leading teams, and learning what truly matters in creative work.</p>
-                        <a href="#" class="read-more">Read More →</a>
+                <article class="blog-card blog-card--featured" data-language="vietnamese">
+                    <div class="blog-feature-art" aria-hidden="true">
+                        <span class="blog-feature-art__number">10<span>+</span></span>
+                        <span class="blog-feature-art__caption">Creative journey</span>
                     </div>
-                </div>
+                    <div class="blog-content">
+                        <p class="blog-feature-kicker">Personal story</p>
+                        <h2>A creative journey of over 10 years</h2>
+                        <p class="blog-feature-status">Coming soon</p>
+                    </div>
+                </article>
             </div>
             <p id="blogNoResults" class="blog-no-results" hidden>No posts found for your current search or tag filter.</p>
         </div>
@@ -267,84 +314,101 @@
     <!-- Selected Works Page -->
     <div id="gallery" class="page">
         <div class="container gallery-page">
+            <h1 class="art-page-title">Art</h1>
             <section class="art-vinyl-stage" aria-label="Art selection area">
-                <div class="art-turntable" id="artTurntable">
-                    <div class="art-turntable__label">
-                        <p class="art-turntable__kicker">Now playing</p>
-                        <h2 id="artSelectedTitle">Lola Trip</h2>
-                        <p id="artSelectedMeta">3D Art · 2026</p>
-                        <p id="artSelectedDescription">The first piece in the stack and the opening note for the 3D side of the archive.</p>
-                        <div class="gallery-tags" id="artSelectedTags" aria-label="Selected artwork tags">
-                            <span>3D Art</span>
-                            <span>Featured</span>
-                            <span>Lola Trip</span>
-                        </div>
-                    </div>
-                    <figure class="art-turntable__visual" id="artTurntableVisual">
-                        <img id="artSelectedImage" src="art/Lola Trip.png" alt="Lola Trip 3D artwork">
-                        <button type="button" class="art-fullview-button" id="artFullviewButton" aria-label="Open full view">Full view</button>
-                    </figure>
-                </div>
-
                 <div class="art-vinyl-crate">
                     <div class="art-vinyl-stack" id="artVinylStack" aria-label="Art stack">
-                        <button type="button" class="art-vinyl-piece active" data-art-id="lola-trip" aria-pressed="true">
+                        <button type="button" class="art-vinyl-piece active" data-art-id="music-box" aria-pressed="true">
                             <span class="art-vinyl-piece__index">01</span>
+                            <span class="art-vinyl-piece__title">Music Box</span>
+                            <span class="art-vinyl-piece__type">Motion</span>
+                        </button>
+                        <button type="button" class="art-vinyl-piece" data-art-id="mid-autumn-lion-dance" aria-pressed="false">
+                            <span class="art-vinyl-piece__index">02</span>
+                            <span class="art-vinyl-piece__title">Mid-Autumn Lion Dance</span>
+                            <span class="art-vinyl-piece__type">Painting</span>
+                        </button>
+                        <button type="button" class="art-vinyl-piece" data-art-id="lola-trip" aria-pressed="false">
+                            <span class="art-vinyl-piece__index">03</span>
                             <span class="art-vinyl-piece__title">Lola Trip</span>
                             <span class="art-vinyl-piece__type">3D Art</span>
                         </button>
+                        <button type="button" class="art-vinyl-piece" data-art-id="3d-02" aria-pressed="false">
+                            <span class="art-vinyl-piece__index">04</span>
+                            <span class="art-vinyl-piece__title">Dune Monster</span>
+                            <span class="art-vinyl-piece__type">3D Art</span>
+                        </button>
                         <button type="button" class="art-vinyl-piece" data-art-id="painting-01" aria-pressed="false">
-                            <span class="art-vinyl-piece__index">02</span>
+                            <span class="art-vinyl-piece__index">05</span>
                             <span class="art-vinyl-piece__title">Room of Shelby</span>
                             <span class="art-vinyl-piece__type">3D Art</span>
                         </button>
                         <button type="button" class="art-vinyl-piece" data-art-id="digital-01" aria-pressed="false">
-                            <span class="art-vinyl-piece__index">03</span>
+                            <span class="art-vinyl-piece__index">06</span>
                             <span class="art-vinyl-piece__title">Omni Warrior</span>
                             <span class="art-vinyl-piece__type">3D Art</span>
                         </button>
-                        <button type="button" class="art-vinyl-piece" data-art-id="motion-01" aria-pressed="false">
-                            <span class="art-vinyl-piece__index">04</span>
-                            <span class="art-vinyl-piece__title">Temple of Anubis</span>
-                            <span class="art-vinyl-piece__type">3D Art</span>
-                        </button>
-                        <button type="button" class="art-vinyl-piece" data-art-id="3d-02" aria-pressed="false">
-                            <span class="art-vinyl-piece__index">05</span>
-                            <span class="art-vinyl-piece__title">Dune Monster</span>
-                            <span class="art-vinyl-piece__type">3D Art</span>
-                        </button>
                         <button type="button" class="art-vinyl-piece" data-art-id="painting-02" aria-pressed="false">
-                            <span class="art-vinyl-piece__index">06</span>
+                            <span class="art-vinyl-piece__index">07</span>
                             <span class="art-vinyl-piece__title">Too Much Vaping Today</span>
                             <span class="art-vinyl-piece__type">3D Art</span>
                         </button>
-                        <button type="button" class="art-vinyl-piece" data-art-id="digital-02" aria-pressed="false">
-                            <span class="art-vinyl-piece__index">07</span>
+                        <button type="button" class="art-vinyl-piece" data-art-id="motion-01" aria-pressed="false">
+                            <span class="art-vinyl-piece__index">08</span>
+                            <span class="art-vinyl-piece__title">Temple of Anubis</span>
+                            <span class="art-vinyl-piece__type">3D Art</span>
+                        </button>
+                        <button type="button" class="art-vinyl-piece" data-art-id="digital-02" aria-pressed="false" hidden>
+                            <span class="art-vinyl-piece__index">09</span>
                             <span class="art-vinyl-piece__title">Digital Study 02</span>
                             <span class="art-vinyl-piece__type">Digital Painting</span>
                         </button>
-                        <button type="button" class="art-vinyl-piece" data-art-id="motion-02" aria-pressed="false">
-                            <span class="art-vinyl-piece__index">08</span>
+                        <button type="button" class="art-vinyl-piece" data-art-id="motion-02" aria-pressed="false" hidden>
+                            <span class="art-vinyl-piece__index">10</span>
                             <span class="art-vinyl-piece__title">Motion Loop 02</span>
                             <span class="art-vinyl-piece__type">Motion</span>
                         </button>
-                        <button type="button" class="art-vinyl-piece" data-art-id="3d-03" aria-pressed="false">
-                            <span class="art-vinyl-piece__index">09</span>
+                        <button type="button" class="art-vinyl-piece" data-art-id="3d-03" aria-pressed="false" hidden>
+                            <span class="art-vinyl-piece__index">11</span>
                             <span class="art-vinyl-piece__title">3D Project 03</span>
                             <span class="art-vinyl-piece__type">3D Art</span>
                         </button>
-                        <button type="button" class="art-vinyl-piece" data-art-id="reserved-10" aria-pressed="false">
-                            <span class="art-vinyl-piece__index">10</span>
+                        <button type="button" class="art-vinyl-piece" data-art-id="reserved-10" aria-pressed="false" hidden>
+                            <span class="art-vinyl-piece__index">12</span>
                             <span class="art-vinyl-piece__title">Reserved 10</span>
                             <span class="art-vinyl-piece__type">Open slot</span>
                         </button>
                     </div>
                 </div>
+
+                <div class="art-turntable" id="artTurntable">
+                    <figure class="art-turntable__visual has-video" id="artTurntableVisual">
+                        <img id="artSelectedImage" alt="" hidden>
+                        <video id="artSelectedVideo" src="art/music-box-web.mp4" poster="art/Houdini Music Box-thumbnail.jpg" controls playsinline preload="none" aria-label="Music Box video">Your browser does not support video playback.</video>
+                        <p id="artVideoError" class="art-video-error" role="alert" hidden>Video could not be loaded. Please try again later.</p>
+                        <button type="button" class="art-fullview-button" id="artFullviewButton" aria-label="Open full view" title="Open full view">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7M7 11v6h6M11 7h6v6"></path>
+                            </svg>
+                        </button>
+                    </figure>
+                    <div class="art-turntable__label">
+                        <p class="art-turntable__kicker">Now playing</p>
+                        <h2 id="artSelectedTitle">Music Box</h2>
+                        <p id="artSelectedMeta">Motion</p>
+                        <div id="artSelectedDescription" class="art-turntable__description">
+                            <p>Music Box is a personal 3D animation project built around a wooden box that opens to reveal a miniature world of sound and motion. Its parts emerge, assemble, and move to the music, surrounded by aged wood, brass surfaces, and warm light.</p>
+                            <p>The project explores procedural workflows in Houdini, from modeling and material creation to a blooming flower and a music-box mechanism with pins arranged from MIDI data. Rendering was completed in Karma, with compositing in Fusion.</p>
+                            <p>What began as a simple lid-opening experiment grew into an exploration of the complete 3D production process, bringing technical details together to capture the curiosity of watching a small, intricate object come to life.</p>
+                        </div>
+                        <div class="gallery-tags" id="artSelectedTags" aria-label="Selected artwork tags">
+                            <span>Motion</span>
+                            <span>3D Art</span>
+                        </div>
+                    </div>
+                </div>
             </section>
 
-            <p class="section-kicker">Art</p>
-            <h1 class="section-title">Selected pieces from paintings, digital work, 3D, and motion.</h1>
-            <p class="gallery-intro">This page is built like a record crate. The strongest piece sits on the turntable, while the rest stack below like vinyl sleeves waiting to be pulled out.</p>
         </div>
     </div>
 
@@ -400,7 +464,7 @@
     </footer>
 
     <script type="module" src="firebase-visit-tracker.js"></script>
-    <script src="translations.js"></script>
-    <script src="script.js"></script>
+    <script src="translations.js?v=art-descriptions-1"></script>
+    <script src="script.js?v=art-descriptions-1"></script>
 </body>
 </html>
